@@ -1,4 +1,3 @@
-# Creating the portal addon
 1. Create a file <**AddonName**>.php in `/Sources/LightPortal/addons` dir.
 2. This file should contain <_AddonName_> class (see other addons for example).
 3. You can use various hooks for your addons:
