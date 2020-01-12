@@ -10,8 +10,8 @@
     * 'prepareContent' - uses for adding custom content of your addon
     * 'credits' - uses for adding copyrights of used libraries/scripts, etc.
 
-To implement any hook from the list, you should create a public static method in your <AddonName> class, with the name <hookName>. For example:
-```
+To implement any hook from the list, you should create a _public static method_ in your <_AddonName_> class, with the name <**hookName**>. For example:
+```php
 class AddonName
 {
     public static lang()
