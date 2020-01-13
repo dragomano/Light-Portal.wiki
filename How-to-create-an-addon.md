@@ -12,6 +12,8 @@
 
 To implement any hook from the list, you should create a _public static method_ in your <_AddonName_> class, with the name <**hookName**>. For example:
 ```php
+namespace Bugo\LightPortal\Addons;
+
 class AddonName
 {
 	public static function init()
