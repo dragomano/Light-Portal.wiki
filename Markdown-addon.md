@@ -1,4 +1,4 @@
-The Markdown addon supports basic [markdown syntacsis]:
+The Markdown addon supports basic [markdown syntax](https://www.markdownguide.org/basic-syntax/):
 
 ## Emphasis
 **bold**
