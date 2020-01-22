@@ -22,9 +22,7 @@ class AddonName
 {
 	public static function init()
 	{
-		global $txt;
-
-		$txt['lp_page_types']['md'] = 'Markdown';
+		// your code
 	}
 }
 ```
