@@ -30,4 +30,4 @@ Save this code into `/Sources/LightPortal/AddonName.php` file and clear cache.
 
 If your addon has more than one file, you should save your code into `/Sources/LightPortal/AddonName/AddonName.php` file and use such a namespace: `namespace Bugo\LightPortal\Addons\AddonName;` in your class.
 
-Just try. It's very easy ;)
+Just try it out now. It's very easy ;)
