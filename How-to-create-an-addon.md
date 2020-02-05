@@ -14,6 +14,13 @@
     * 'addSettings' - uses for adding your own settings to the portal setting area
     * 'credits' - uses for adding copyrights of used libraries/scripts, etc.
 
+Additionally, we have some hooks for **the portal frontpage**:
+* 'frontpageAssets' - uses for adding your own scripts and styles on the frontpage
+* 'topicsAsArticles' - uses for adding custom columns, tables, wheres and parameters in _getTopicsFromSelectedBoards_ function
+* 'topicsAsArticlesResult' - uses for various manipulations with query results in _getTopicsFromSelectedBoards_ function
+* 'pagesAsArticlesResult' - uses for various manipulations with query results in _getActivePages_ function
+* 'boardsAsArticlesResult' - uses for various manipulations with query results in _getSelectedBoards_ function
+
 To implement any hook from the list, you should create a _public static method_ in your <_AddonName_> class, with the name <**hookName**>. For example, if your addon has one file:
 ```php
 namespace Bugo\LightPortal\Addons;
