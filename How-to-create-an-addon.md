@@ -12,6 +12,7 @@
     * 'parseContent' - uses for parsing content of custom block/page types
     * 'prepareContent' - uses for adding custom content of your addon
     * 'addSettings' - uses for adding your own settings to the portal setting area
+    * 'comments' - uses for adding your own comment script to the page view
     * 'credits' - uses for adding copyrights of used libraries/scripts, etc.
 
 Additionally, we have some hooks for **the portal frontpage**:
