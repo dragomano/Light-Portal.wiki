@@ -17,10 +17,12 @@
 
 Additionally, we have some hooks for **the portal frontpage**:
 * 'frontpageAssets' - uses for adding your own scripts and styles on the frontpage
-* 'topicsAsArticles' - uses for adding custom columns, tables, wheres and parameters in _getTopicsFromSelectedBoards_ function
-* 'topicsAsArticlesResult' - uses for various manipulations with query results in _getTopicsFromSelectedBoards_ function
-* 'pagesAsArticlesResult' - uses for various manipulations with query results in _getActivePages_ function
-* 'boardsAsArticlesResult' - uses for various manipulations with query results in _getSelectedBoards_ function
+* 'frontpageTopics' - uses for adding custom columns, tables, wheres and parameters in _getTopicsFromSelectedBoards_ function
+* 'frontpageTopicsOutput' - uses for various manipulations with query results in _getTopicsFromSelectedBoards_ function
+* 'frontpagePages' - uses for adding custom columns, tables, wheres and parameters in _getActivePages_ function
+* 'frontpagePagesOutput' - uses for various manipulations with query results in _getActivePages_ function
+* 'frontpageBoards' - uses for adding custom columns, tables, wheres and parameters in _getSelectedBoards_ function
+* 'frontpageBoardsOutput' - uses for various manipulations with query results in _getSelectedBoards_ function
 
 To implement any hook from the list, you should create a _public static method_ in your <_AddonName_> class, with the name <**hookName**>. For example, if your addon has one file:
 ```php
