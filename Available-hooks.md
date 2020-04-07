@@ -15,9 +15,9 @@ You can use various hooks for your addons:
 
 Additionally, we have some hooks for **the portal frontpage**:
 * 'frontpageAssets' - uses for adding your own scripts and styles on the frontpage
-* 'frontpageTopics' - uses for adding custom columns, tables, wheres and parameters in _getTopicsFromSelectedBoards_ function
-* 'frontpageTopicsOutput' - uses for various manipulations with query results in _getTopicsFromSelectedBoards_ function
-* 'frontpagePages' - uses for adding custom columns, tables, wheres and parameters in _getActivePages_ function
-* 'frontpagePagesOutput' - uses for various manipulations with query results in _getActivePages_ function
-* 'frontpageBoards' - uses for adding custom columns, tables, wheres and parameters in _getSelectedBoards_ function
-* 'frontpageBoardsOutput' - uses for various manipulations with query results in _getSelectedBoards_ function
+* 'frontTopics' - uses for adding custom columns, tables, wheres and parameters in _getTopicsFromSelectedBoards_ function
+* 'frontTopicsOutput' - uses for various manipulations with query results in _getTopicsFromSelectedBoards_ function
+* 'frontPages' - uses for adding custom columns, tables, wheres and parameters in _getActivePages_ function
+* 'frontPagesOutput' - uses for various manipulations with query results in _getActivePages_ function
+* 'frontBoards' - uses for adding custom columns, tables, wheres and parameters in _getSelectedBoards_ function
+* 'frontBoardsOutput' - uses for various manipulations with query results in _getSelectedBoards_ function
