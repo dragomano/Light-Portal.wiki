@@ -21,3 +21,4 @@ Additionally, we have some hooks for **the portal frontpage**:
 * 'frontPagesOutput' - uses for various manipulations with query results in _getActivePages_ function
 * 'frontBoards' - uses for adding custom columns, tables, wheres and parameters in _getSelectedBoards_ function
 * 'frontBoardsOutput' - uses for various manipulations with query results in _getSelectedBoards_ function
+* 'getFrontpagePlaceholderImage' - uses for adding your own placeholder image in article cards
