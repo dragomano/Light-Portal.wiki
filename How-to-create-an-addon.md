@@ -8,7 +8,7 @@ namespace Bugo\LightPortal\Addons;
 
 class AddonName
 {
-        // Possible values: block, editor, comment, parser, article, compat
+        // Possible values: block, editor, comment, parser, article, other
         public static $addon_type = 'addon_type';
 
 	public static function init()
