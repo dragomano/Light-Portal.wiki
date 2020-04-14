@@ -9,7 +9,7 @@ You can use various hooks for your addons:
 * 'preparePageFields' - uses for adding custom fields to the page post area
 * 'parseContent' - uses for parsing content of custom block/page types
 * 'prepareContent' - uses for adding custom content of your addon
-* 'addSettings' - uses for adding your own settings to the portal setting area
+* 'addSettings' - uses for adding your own settings of your addon
 * 'comments' - uses for adding your own comment script to the page view
 * 'credits' - uses for adding copyrights of used libraries/scripts, etc.
 
