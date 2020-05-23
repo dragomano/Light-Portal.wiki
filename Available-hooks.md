@@ -10,6 +10,8 @@ You can use various hooks for your addons:
 * 'parseContent' - uses for parsing content of custom block/page types
 * 'prepareContent' - uses for adding custom content of your addon
 * 'addSettings' - uses for adding your own settings of your addon
+* 'addPanels' - uses for adding your own panels into settings
+* 'fontAwesomeThemes' - uses for changing the list of themes supported FontAwesome icons
 * 'comments' - uses for adding your own comment script to the page view
 * 'credits' - uses for adding copyrights of used libraries/scripts, etc.
 
