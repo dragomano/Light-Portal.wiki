@@ -1,3 +1,5 @@
+## Plural forms
+
 The Light Portal uses plural forms to output some sentences.
 
 For example, in English we have `1 day, 2 days, 10 days` (2 forms):
@@ -19,3 +21,6 @@ In Turkish, it will be `1 gün, 2 gün, 10 gün` (1 form!):
 `$txt['lp_days_set'] = 'gün';`
 
 See [getCorrectDeclension method](https://dragomano.github.io/Light-Portal/source-class-Bugo.LightPortal.Helpers.html#116-190) for additional information.
+
+## Remark
+Please, do not translate array keys (in language files)!
