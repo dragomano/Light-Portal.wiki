@@ -27,4 +27,3 @@ Additionally, we have some hooks for **the portal frontpage**:
 | frontPagesOutput | various manipulations with query results in _getActivePages_ function |
 | frontBoards | adding custom columns, tables, wheres and parameters in _getSelectedBoards_ function |
 | frontBoardsOutput | various manipulations with query results in _getSelectedBoards_ function |
-| getFrontpagePlaceholderImage | adding your own placeholder image in article cards |
