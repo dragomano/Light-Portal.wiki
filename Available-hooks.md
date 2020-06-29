@@ -21,7 +21,7 @@ Additionally, we have some hooks for **the portal frontpage**:
 | Hook | Description |
 | ------------- |-------------|
 | frontpageAssets | adding your own scripts and styles on the frontpage |
-| frontTopics | adding your block parameters |
+| frontTopics | adding custom columns, tables, wheres and parameters in _getTopicsFromSelectedBoards_ function |
 | frontTopicsOutput | various manipulations with query results in _getTopicsFromSelectedBoards_ function |
 | frontPages | adding custom columns, tables, wheres and parameters in _getActivePages_ function |
 | frontPagesOutput | various manipulations with query results in _getActivePages_ function |
