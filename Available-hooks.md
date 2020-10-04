@@ -20,6 +20,7 @@ You can use various hooks in your addons:
 Additionally, we have some hooks for **the portal frontpage**:
 | Hook | Description |
 | ------------- |-------------|
+| frontpageCustomTemplate | adding your own templates for the frontpage |
 | frontpageAssets | adding your own scripts and styles on the frontpage |
 | frontTopics | adding custom columns, tables, wheres and parameters in _getTopicsFromSelectedBoards_ function |
 | frontTopicsOutput | various manipulations with query results in _getTopicsFromSelectedBoards_ function |
