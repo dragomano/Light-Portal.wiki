@@ -12,6 +12,7 @@ You can use various hooks in your addons:
 | parseContent | parsing content of custom block/page types |
 | prepareContent | adding custom content of your addon |
 | addSettings | adding your own settings of your addon |
+| onSettingsSaving | additional actions after settings saving |
 | addPanels | adding your own panels into settings |
 | fontAwesomeThemes | changing the list of themes supported FontAwesome icons |
 | comments | adding your own comment script to the page view |
