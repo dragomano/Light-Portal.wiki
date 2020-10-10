@@ -7,6 +7,8 @@ You can use various hooks in your addons:
 | prepareEditor | adding any code on block/page editing area |
 | validateBlockData | adding your own validating data when block adding/edition |
 | validatePageData | adding your own validating data when page adding/edition |
+| onDataSaving | custom actions on saving/edition pages |
+| onRemovePages | custom actions on removing pages |
 | prepareBlockFields | adding custom fields to the block post area |
 | preparePageFields | adding custom fields to the page post area |
 | parseContent | parsing content of custom block/page types |
