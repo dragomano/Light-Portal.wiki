@@ -9,6 +9,8 @@ You can use various hooks in your addons:
 | validatePageData | adding your own validating data when page adding/edition |
 | onPageSaving | custom actions on saving/edition pages |
 | onPageRemoving | custom actions on removing pages |
+| onBlockSaving | custom actions on saving/edition blocks |
+| onBlockRemoving | custom actions on removing blocks |
 | prepareBlockFields | adding custom fields to the block post area |
 | preparePageFields | adding custom fields to the page post area |
 | parseContent | parsing content of custom block/page types |
@@ -16,7 +18,6 @@ You can use various hooks in your addons:
 | addSettings | adding your own settings of your addon |
 | onSettingsSaving | additional actions after settings saving |
 | addPanels | adding your own panels into settings |
-| fontAwesomeThemes | changing the list of themes supported FontAwesome icons |
 | comments | adding your own comment script to the page view |
 | credits | adding copyrights of used libraries/scripts, etc. |
 
