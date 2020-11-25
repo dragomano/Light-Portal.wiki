@@ -18,6 +18,8 @@ You can use various hooks in your addons:
 | addSettings | adding your own settings of your addon |
 | onSettingsSaving | additional actions after settings saving |
 | addPanels | adding your own panels into settings |
+| addBlockAreas | adding your own tabs into Block area settings |
+| addPageAreas | adding your own tabs into Page area settings |
 | comments | adding your own comment script to the page view |
 | credits | adding copyrights of used libraries/scripts, etc. |
 
