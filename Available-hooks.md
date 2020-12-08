@@ -1,7 +1,7 @@
 You can use various hooks in your addons:
 | Hook | Description |
 | ------------- |-------------|
-| init | adding your own $txt variables, loading scripts, and styles |
+| init | redefining $txt variables, loading scripts, and styles, connection SMF hooks, etc. |
 | blockOptions | adding your block parameters |
 | pageOptions | adding your page parameters |
 | prepareEditor | adding any code on block/page editing area |
