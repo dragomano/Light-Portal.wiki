@@ -5,14 +5,16 @@ You can use various hooks in your addons:
 | blockOptions | adding your block parameters |
 | pageOptions | adding your page parameters |
 | prepareEditor | adding any code on block/page editing area |
-| validateBlockData | adding your own validating data when block adding/edition |
-| validatePageData | adding your own validating data when page adding/edition |
+| validateBlockData | adding your own validating data when a block adding/editing |
+| validatePageData | adding your own validating data when a page adding/editing |
+| validatePluginData | adding your own validating data when a plugin adding/editing |
 | onPageSaving | custom actions on saving/edition pages |
 | onPageRemoving | custom actions on removing pages |
 | onBlockSaving | custom actions on saving/edition blocks |
 | onBlockRemoving | custom actions on removing blocks |
 | prepareBlockFields | adding custom fields to the block post area |
 | preparePageFields | adding custom fields to the page post area |
+| preparePluginFields | adding custom fields to the plugin post area |
 | parseContent | parsing content of custom block/page types |
 | prepareContent | adding custom content of your addon |
 | addSettings | adding your own settings of your addon |
