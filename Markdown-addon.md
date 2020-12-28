@@ -37,16 +37,12 @@ The Markdown addon supports basic [markdown syntax](https://www.markdownguide.or
 
 # Displaying code
 
-`var example = "hello!";`
-
-# Or spanning multiple lines...
-
 ```
-var example = "hello!";
+const example = "hello!";
 alert(example);
 ```
 
-In addition, it supports the TODO list markup:
+# TODO list:
 
 ```
 - [x] item one
