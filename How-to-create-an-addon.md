@@ -2,7 +2,7 @@
 2. This file should contain <_AddonName_> class (see other addons for example).
 3. <_AddonName_> class should contain at least one hook from [the list of available hooks](https://github.com/dragomano/Light-Portal/wiki/Available-hooks).
 
-To implement any hook from the list, you should create a _public method_ in your <_AddonName_> class, with the name <**hookName**>. For example, if your addon has one file:
+To implement any hook from the list, you should create a _public method_ in your <_AddonName_> class, with the name <**hookName**>:
 ```php
 namespace Bugo\LightPortal\Addons\AddonName;
 
