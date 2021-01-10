@@ -31,9 +31,9 @@ Additionally, we have some hooks for **the portal frontpage**:
 | ------------- |-------------|
 | frontCustomTemplate | adding your own templates for the frontpage |
 | frontAssets | adding your own scripts and styles on the frontpage |
-| frontTopics | adding custom columns, tables, wheres and parameters in _getTopicsFromSelectedBoards_ function |
-| frontTopicsOutput | various manipulations with query results in _getTopicsFromSelectedBoards_ function |
-| frontPages | adding custom columns, tables, wheres and parameters in _getActivePages_ function |
-| frontPagesOutput | various manipulations with query results in _getActivePages_ function |
-| frontBoards | adding custom columns, tables, wheres and parameters in _getSelectedBoards_ function |
-| frontBoardsOutput | various manipulations with query results in _getSelectedBoards_ function |
+| frontTopics | adding custom columns, tables, wheres, params and orders to _init_ function |
+| frontTopicsOutput | various manipulations with query results to _getData_ function |
+| frontPages | adding custom columns, tables, wheres, params and orders to _init_ function |
+| frontPagesOutput | various manipulations with query results to _getData_ function |
+| frontBoards | adding custom columns, tables, wheres, params and orders to _init_ function |
+| frontBoardsOutput | various manipulations with query results to _getData_ function |
