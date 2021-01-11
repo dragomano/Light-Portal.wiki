@@ -18,7 +18,7 @@ You can use various hooks in your addons:
 | parseContent | parsing content of custom block/page types |
 | prepareContent | adding custom content of your addon |
 | addSettings | adding your own settings of your addon |
-| saveSettings | additional actions after plugin settings saving |
+| onSettingsSaving | additional actions after plugin settings saving |
 | addPanels | adding your own settings on the Panels tab |
 | addMisc | adding your own settings on the Misc tab |
 | addBlockAreas | adding your own tabs into Block area settings |
