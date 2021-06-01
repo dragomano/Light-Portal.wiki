@@ -14,7 +14,6 @@ You can use various hooks in your addons:
 | onBlockRemoving | custom actions on removing blocks |
 | prepareBlockFields | adding custom fields to the block post area |
 | preparePageFields | adding custom fields to the page post area |
-| preparePluginFields | adding custom fields to the plugin post area |
 | parseContent | parsing content of custom block/page types |
 | prepareContent | adding custom content of your addon |
 | addSettings | adding your own settings of your addon |
