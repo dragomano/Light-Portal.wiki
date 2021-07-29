@@ -26,4 +26,4 @@ See **getText**() helper (in Helpers.php) for additional information.
 Please, do not translate array keys within language arrays!
 
 ## Plugin translations
-Look into /Sources/LightPortal/addons/**PluginName**/langs
+Plugins may have own language strings. Look into /Sources/LightPortal/addons/**PluginName**/langs
