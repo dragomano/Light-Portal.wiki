@@ -6,10 +6,12 @@ To implement any hook from the list, you should create a _public method_ in your
 ```php
 namespace Bugo\LightPortal\Addons\AddonName;
 
-class AddonName
+use Bugo\LightPortal\Addons\Plugin;
+
+class AddonName extends Plugin
 {
         // Possible values: block, editor, comment, parser, article, frontpage, impex, other
-        public $addon_type = 'addon_type';
+        public $type = 'addon_type';
 
 	public function init()
 	{
