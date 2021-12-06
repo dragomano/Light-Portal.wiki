@@ -10,7 +10,6 @@ use Bugo\LightPortal\Addons\Plugin;
 
 class AddonName extends Plugin
 {
-        // Possible values: block, editor, comment, parser, article, frontpage, impex, other
         public $type = 'addon_type';
 
 	public function init()
