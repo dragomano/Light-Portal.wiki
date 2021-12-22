@@ -1,26 +1,28 @@
 ## Plural forms
 
-The Light Portal uses plural forms to output some sentences.
+The Light Portal uses CLDR plural forms to output some sentences.
 
-For example, in English we have `1 day, 2 days, 10 days` (two forms):
+For example, English has 2 forms: `1 month, 2-10-1.5 months`:
 
-**/Themes/default/languages/LightPortal/.english.php**:
+File **/Themes/default/languages/LightPortal/.english.php**:
 
-`$txt['lp_days_set'] = 'day, days';`
+`$txt['lp_months_set'] = '{months, plural,
+  {a month}
+  {# months}
+}';`
 
-In Russian, it will be `1 день, 2 дня, 10 дней` (three forms):
+Polish has 4 forms `1 miesiąc, 2 miesiące, 10 miesięcy, 1.5 miesiąca`:
 
-**/Themes/default/languages/LightPortal/.russian.php**:
+File **/Themes/default/languages/LightPortal/.polish.php**:
 
-`$txt['lp_days_set'] = 'день, дня, дней';`
+`$txt['lp_months_set'] = '{months, plural,
+  {1 miesiąc}
+  {# miesiące}
+  {# miesięcy}
+  {# miesiąca}
+}';`
 
-In Turkish, it will be `1 gün, 2 gün, 10 gün` (single form!):
-
-**/Themes/default/languages/LightPortal/.turkish.php**:
-
-`$txt['lp_days_set'] = 'gün';`
-
-See **getText**() helper (in Helpers.php) for additional information.
+See [Language Plural Rules](https://unicode-org.github.io/cldr-staging/charts/37/supplemental/language_plural_rules.html) for additional information.
 
 ## Remark
 Please, do not translate array keys within language arrays!
