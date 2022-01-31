@@ -2,7 +2,7 @@ First, thanks to [Mick](https://www.idesignsmf.com/index.php) for this idea. He 
 
 So, you need to do 4 simple steps.
 
-1) Open /Sources/Entries/FrontPage.php, replace `$data['total'] = $article->getTotalCount();` with `$data['total'] = $limit = $article->getTotalCount();`:
+1) Open /Sources/Entities/FrontPage.php, replace `$data['total'] = $article->getTotalCount();` with `$data['total'] = $limit = $article->getTotalCount();`:
 ```php
 $data['total'] = $limit = $article->getTotalCount();
 ```
