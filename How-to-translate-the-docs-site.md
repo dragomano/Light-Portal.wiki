@@ -1,5 +1,3 @@
-# How to translate the docs site
-
 1. Make sure [Node.js](https://nodejs.org/) installed on your system.
 2. Copy `website` dir from the Light Portal repository.
 3. Update `docusaurus.config.js` for your language:
