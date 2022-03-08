@@ -1,5 +1,5 @@
 1. Create a file <**AddonName**>.php in `/Sources/LightPortal/Addons/**AddonName**` dir.
-2. This file should contain <_AddonName_> class (see other addons for example).
+2. This file should contain <_AddonName_> class (see other plugins for example).
 3. <_AddonName_> class should contain at least one hook from [the list of available hooks](https://dragomano.github.io/Light-Portal/plugins/all_hooks).
 
 To implement any hook from the list, you should create a _public method_ in your <_AddonName_> class, with the name <**hookName**>:
@@ -10,7 +10,7 @@ use Bugo\LightPortal\Addons\Plugin;
 
 class AddonName extends Plugin
 {
-        public $type = 'addon_type';
+        public $type = 'plugin_type';
 
 	public function init()
 	{
@@ -18,7 +18,7 @@ class AddonName extends Plugin
 	}
 }
 ```
-Save this code into `/Sources/LightPortal/Addons/AddonName/AddonName.php` file, clear cache, and then enable your addon on _Portal settings -> Plugins area_.
+Save this code into `/Sources/LightPortal/Addons/AddonName/AddonName.php` file, clear cache, and then enable your plugin on _Portal settings -> Plugins area_.
 
 Read [this article](https://dragomano.github.io/Light-Portal/plugins/create_new) to get more info.
 
