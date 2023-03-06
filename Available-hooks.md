@@ -1,1 +1,0 @@
-You can use [various hooks](https://dragomano.github.io/Light-Portal/plugins/all_hooks) in your addons.
