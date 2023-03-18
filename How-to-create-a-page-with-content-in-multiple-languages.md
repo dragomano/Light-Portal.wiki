@@ -1,4 +1,6 @@
 * Activate "Enable user-selectable language support" option in your SMF settings (_Configuration => Languages => Settings_)
+
+## Option 1
 * Create a portal page of PHP type
 * Enter titles in multiple languages
 * Enter a content like this:
@@ -16,4 +18,14 @@ if ($user_info['language'] == 'french') {
 }
 
 ?>
+```
+
+## Option 2
+* Install [Show Specified Language](https://custom.simplemachines.org/index.php?mod=4103) modification
+* Create a portal page of BBCode type
+* Enter titles in multiple languages
+* Enter a content like this:
+```bbcode
+[language=english]Hi all![/language]
+[language=spanish]Hola, esta es una prueba[/language]
 ```
