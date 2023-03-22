@@ -25,6 +25,12 @@ See [Language Plural Rules](https://unicode-org.github.io/cldr-staging/charts/37
 In Crowdin, to translate such strings, you should copy the source string, then translate words in angle brackets `{}`:
 ![](https://user-images.githubusercontent.com/229402/147211318-2b6b8e3c-aa6c-433a-86ae-2df331997e1f.png)
 
+Do not translate reserved words! Crowdin system will alert you about syntax errors in your translations:
+![](https://user-images.githubusercontent.com/229402/226988459-afdd4e52-bcd0-43d3-8948-c90b810956ac.png)
+
+In addition, a preview is available at the bottom of the translation window for your convenience:
+![](https://user-images.githubusercontent.com/229402/226988578-d783605e-242a-461c-b4a3-057a9ab55cc5.png)
+
 ## Remark
 Please, do not translate array keys within language arrays!
 
