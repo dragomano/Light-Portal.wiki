@@ -1,6 +1,6 @@
 0. You can use [Crowdin](https://crowdin.com/project/light-portal) for that!
 
-...or...
+... or ...
 
 1. Make sure [Node.js](https://nodejs.org/) installed on your system.
 2. Copy `website` dir from the Light Portal repository.
