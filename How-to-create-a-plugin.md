@@ -1,6 +1,6 @@
 1. Create a file <**AddonName**>.php in `/Sources/LightPortal/Addons/**AddonName**` dir.
 2. This file should contain <_AddonName_> class (see other plugins for example).
-3. <_AddonName_> class should contain at least one hook from [the list of available hooks](https://dragomano.github.io/Light-Portal/plugins/all_hooks).
+3. <_AddonName_> class should contain at least one hook from [the list of available hooks](https://dragomano.github.io/Light-Portal/plugins/all-hooks).
 
 To implement any hook from the list, you should create a _public method_ in your <_AddonName_> class, with the name <**hookName**>:
 ```php
