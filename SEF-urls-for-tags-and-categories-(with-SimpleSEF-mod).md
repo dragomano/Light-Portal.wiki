@@ -14,16 +14,22 @@
 
 class Portal
 {
+	private ?array $tags;
+
+	private ?array $categories;
+
+	private string $type = '';
+
 	public function __construct()
 	{
 		global $smcFunc;
 
 		if (($this->tags = cache_get_data('light_portal_sef_tags', 3600)) == null) {
-			$request = $smcFunc['db_query']('', '
+			$request = $smcFunc['db_query']('', /** @lang text */ '
 				SELECT tag_id, value
 				FROM {db_prefix}lp_tags
 				ORDER BY value',
-				array()
+				[]
 			);
 
 			while ($row = $smcFunc['db_fetch_assoc']($request))
@@ -35,11 +41,11 @@ class Portal
 		}
 
 		if (($this->categories = cache_get_data('light_portal_sef_categories', 3600)) == null) {
-			$request = $smcFunc['db_query']('', '
+			$request = $smcFunc['db_query']('', /** @lang text */ '
 				SELECT category_id, name
 				FROM {db_prefix}lp_categories
 				ORDER BY name',
-				array()
+				[]
 			);
 
 			while ($row = $smcFunc['db_fetch_assoc']($request))
@@ -51,11 +57,7 @@ class Portal
 		}
 	}
 
-	/**
-	 * @param array
-	 * @return string
-	 */
-	public function create($url_params)
+	public function create(array $url_params): string
 	{
 		$sefstring2 = $sefstring3 = '';
 
@@ -84,35 +86,34 @@ class Portal
 			}
 		}
 
-		$sefstring = '';
-		if (isset($sefstring2))
-			$sefstring .= $sefstring2;
-		if (isset($sefstring3))
-			$sefstring .= $sefstring3;
+		$sefstring = $sefstring2;
+		$sefstring .= $sefstring3;
 
 		return $sefstring;
 	}
 
-	/**
-	 * @param array
-	 * @return array
-	 */
-	public function route($url_params)
+	public function route(array $url_params): array
 	{
 		global $smcFunc;
 
 		$querystring = [];
 
 		if (isset($url_params[1])) {
-			if ($url_params[0] == 'tags')
+			if ($url_params[0] === 'tags')
 				$item = array_search(urlencode($smcFunc['strtolower']($url_params[1])), $this->tags);
 
-			if ($url_params[0] == 'categories')
+			if ($url_params[0] === 'categories')
 				$item = array_search(urlencode($smcFunc['strtolower']($url_params[1])), $this->categories);
 
-			if ($item) {
+			if (isset($item)) {
 				$temp = [];
 				$part = 'sa=' . $url_params[0] . '&id=' . $item;
+
+				if (isset($url_params[2])) {
+					$start = explode('.', $url_params[2]);
+					$part .= '&' . $start[0] . '=' . $start[1];
+				}
+				
 				parse_str($part, $temp);
 				$querystring += $temp;
 
@@ -123,13 +124,13 @@ class Portal
 		foreach ($url_params as $part) {
 			$temp = [];
 
-			if (strpos($part, '.') !== false)
+			if (str_contains($part, '.'))
 				$part = substr_replace($part, '=', strpos($part, '.'), 1);
 
-			if ($url_params[0] == 'tags')
+			if ($url_params[0] === 'tags')
 				$part = 'sa=tags';
 
-			if ($url_params[0] == 'categories')
+			if ($url_params[0] === 'categories')
 				$part = 'sa=categories';
 
 			parse_str($part, $temp);
