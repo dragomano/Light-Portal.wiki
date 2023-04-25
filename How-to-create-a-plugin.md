@@ -18,8 +18,8 @@ class AddonName extends Plugin
 	}
 }
 ```
-Save this code into `/Sources/LightPortal/Addons/AddonName/AddonName.php` file, clear cache, and then enable your plugin on _Portal settings -> Plugins area_.
+Save this code into `/Sources/LightPortal/Addons/AddonName/AddonName.php` file, and then enable your plugin on _Portal settings -> Plugins area_.
 
-Read [this article](https://dragomano.github.io/Light-Portal/plugins/create_new) to get more info.
+Read [this article](https://dragomano.github.io/Light-Portal/plugins/create-new) to get more info.
 
 Just try it out now. It's very easy ;)
