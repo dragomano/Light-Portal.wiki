@@ -20,8 +20,6 @@ File **/Themes/default/languages/LightPortal/.polish.php**:
 
 `$txt['lp_months_set'] = '{months, plural, one {1 miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}';`
 
-See [Language Plural Rules](https://unicode-org.github.io/cldr-staging/charts/37/supplemental/language_plural_rules.html) for additional information.
-
 In Crowdin, to translate such strings, you should copy the source string, then translate words in angle brackets `{}`:
 ![](https://user-images.githubusercontent.com/229402/147211318-2b6b8e3c-aa6c-433a-86ae-2df331997e1f.png)
 
