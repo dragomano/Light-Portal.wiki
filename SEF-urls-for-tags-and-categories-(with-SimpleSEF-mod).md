@@ -4,7 +4,7 @@
 <?php
 
 /**
- * Class to handle changing ?action=portal;sa=tags;id={tag_id} and ?action=portal;sa=categories;id={category_id}
+ * Class to handle urls like ?action=portal;sa=tags;id={tag_id} and ?action=portal;sa=categories;id={category_id}
  *
  * @author Bugo
  * @website https://dragomano.ru/mods/light-portal
@@ -22,38 +22,48 @@ class Portal
 
 	public function __construct()
 	{
-		global $smcFunc;
+		global $smcFunc, $language;
 
-		if (($this->tags = cache_get_data('light_portal_sef_tags', 3600)) == null) {
-			$request = $smcFunc['db_query']('', /** @lang text */ '
-				SELECT tag_id, value
-				FROM {db_prefix}lp_tags
-				ORDER BY value',
-				[]
+		if (($this->tags = cache_get_data('lp_sef_tags', 3600)) == null) {
+			$result = $smcFunc['db_query']('', /** @lang text */ '
+				SELECT tag.tag_id, t.title
+				FROM {db_prefix}lp_tags AS tag
+					LEFT JOIN {db_prefix}lp_titles AS t ON (
+						tag.tag_id = t.item_id AND t.type = {literal:tag} AND t.lang = {string:lang}
+					)
+				ORDER BY tag.tag_id',
+				[
+					'lang' => $language,
+				]
 			);
 
-			while ($row = $smcFunc['db_fetch_assoc']($request))
-				$this->tags[$row['tag_id']] = urlencode($smcFunc['strtolower']($row['value']));
+			while ($row = $smcFunc['db_fetch_assoc']($result))
+				$this->tags[$row['tag_id']] = urlencode($smcFunc['strtolower']($row['title']));
 
-			$smcFunc['db_free_result']($request);
+			$smcFunc['db_free_result']($result);
 
-			cache_put_data('light_portal_sef_tags', $this->tags, 3600);
+			cache_put_data('lp_sef_tags', $this->tags, 3600);
 		}
 
-		if (($this->categories = cache_get_data('light_portal_sef_categories', 3600)) == null) {
-			$request = $smcFunc['db_query']('', /** @lang text */ '
-				SELECT category_id, name
-				FROM {db_prefix}lp_categories
-				ORDER BY name',
-				[]
+		if (($this->categories = cache_get_data('lp_sef_categories', 3600)) === null) {
+			$result = $smcFunc['db_query']('', /** @lang text */ '
+				SELECT c.category_id, t.title
+				FROM {db_prefix}lp_categories AS c
+					LEFT JOIN {db_prefix}lp_titles AS t ON (
+						c.category_id = t.item_id AND t.type = {literal:category} AND t.lang = {string:lang}
+					)
+				ORDER BY c.category_id',
+				[
+					'lang' => $language,
+				]
 			);
 
-			while ($row = $smcFunc['db_fetch_assoc']($request))
-				$this->categories[$row['category_id']] = urlencode($smcFunc['strtolower']($row['name']));
+			while ($row = $smcFunc['db_fetch_assoc']($result))
+				$this->categories[$row['category_id']] = urlencode($smcFunc['strtolower']($row['title']));
 
-			$smcFunc['db_free_result']($request);
+			$smcFunc['db_free_result']($result);
 
-			cache_put_data('light_portal_sef_categories', $this->categories, 3600);
+			cache_put_data('lp_sef_categories', $this->categories, 3600);
 		}
 	}
 
@@ -113,7 +123,7 @@ class Portal
 					$start = explode('.', $url_params[2]);
 					$part .= '&' . $start[0] . '=' . $start[1];
 				}
-				
+
 				parse_str($part, $temp);
 				$querystring += $temp;
 
