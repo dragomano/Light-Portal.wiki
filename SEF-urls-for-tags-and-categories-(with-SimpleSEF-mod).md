@@ -26,7 +26,7 @@ class Portal
 
 		if (($this->tags = cache_get_data('lp_sef_tags', 3600)) == null) {
 			$result = $smcFunc['db_query']('', /** @lang text */ '
-				SELECT tag.tag_id, t.title
+				SELECT tag.tag_id, t.value AS title
 				FROM {db_prefix}lp_tags AS tag
 					LEFT JOIN {db_prefix}lp_titles AS t ON (
 						tag.tag_id = t.item_id AND t.type = {literal:tag} AND t.lang = {string:lang}
@@ -47,7 +47,7 @@ class Portal
 
 		if (($this->categories = cache_get_data('lp_sef_categories', 3600)) === null) {
 			$result = $smcFunc['db_query']('', /** @lang text */ '
-				SELECT c.category_id, t.title
+				SELECT c.category_id, t.value AS title
 				FROM {db_prefix}lp_categories AS c
 					LEFT JOIN {db_prefix}lp_titles AS t ON (
 						c.category_id = t.item_id AND t.type = {literal:category} AND t.lang = {string:lang}
