@@ -7,11 +7,11 @@
 ```php
 <?php
 
-global $user_info;
+use Bugo\Compat\User;
 
-if ($user_info['language'] == 'french') {
+if (User::$info['language'] === 'french') {
    echo 'French translation';
-} elseif ($user_info['language'] == 'spanish') {
+} elseif (User::$info['language'] === 'spanish') {
    echo 'Spanish translation';
 } else {
    echo 'Your original text';
