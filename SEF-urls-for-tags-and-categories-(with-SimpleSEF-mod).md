@@ -1,10 +1,9 @@
-* Install [SimpleSEF](https://github.com/dragomano/SimpleSEF)
-* Create /Sources/SimpleSEF-Ext/portal/ssef_portal.php:
-```php
-<?php
+<?php declare(strict_types=1);
 
 /**
- * Class to handle urls like ?action=portal;sa=tags;id={tag_id} and ?action=portal;sa=categories;id={category_id}
+ * Class to handle urls like
+ * ?action=portal;sa=tags;id={tag_id} and
+ * ?action=portal;sa=categories;id={category_id}
  *
  * @author Bugo
  * @website https://dragomano.ru/mods/light-portal
@@ -37,8 +36,9 @@ class Portal
 				]
 			);
 
-			while ($row = $smcFunc['db_fetch_assoc']($result))
+			while ($row = $smcFunc['db_fetch_assoc']($result)) {
 				$this->tags[$row['tag_id']] = urlencode($smcFunc['strtolower']($row['title']));
+			}
 
 			$smcFunc['db_free_result']($result);
 
@@ -58,8 +58,10 @@ class Portal
 				]
 			);
 
-			while ($row = $smcFunc['db_fetch_assoc']($result))
+			$this->categories[0] = urlencode('no-category');
+			while ($row = $smcFunc['db_fetch_assoc']($result)) {
 				$this->categories[$row['category_id']] = urlencode($smcFunc['strtolower']($row['title']));
+			}
 
 			$smcFunc['db_free_result']($result);
 
@@ -72,7 +74,7 @@ class Portal
 		$sefstring2 = $sefstring3 = '';
 
 		foreach ($url_params as $key => $value) {
-			if ($value == '') {
+			if ($value === '') {
 				$sefstring3 .= $key . './';
 			} else {
 				if ($key === 'sa') {
@@ -81,18 +83,22 @@ class Portal
 				}
 
 				if ($key === 'id') {
-					if ($this->type === 'tags')
+					if ($this->type === 'tags') {
 						$sefstring2 .= $this->tags[$value] . '/';
+					}
 
-					if ($this->type === 'categories')
+					if ($this->type === 'categories') {
 						$sefstring2 .= $this->categories[$value] . '/';
+					}
 				}
 
-				if ($key === 'sort')
+				if ($key === 'sort') {
 					$sefstring2 .= 'sort.' . $value . '/';
+				}
 
-				if ($key === 'start')
+				if ($key === 'start') {
 					$sefstring2 .= 'start.' . $value . '/';
+				}
 			}
 		}
 
@@ -108,40 +114,50 @@ class Portal
 
 		$querystring = [];
 
+		$item = false;
+
 		if (isset($url_params[1])) {
-			if ($url_params[0] === 'tags')
+			if ($url_params[0] === 'tags') {
 				$item = array_search(urlencode($smcFunc['strtolower']($url_params[1])), $this->tags);
-
-			if ($url_params[0] === 'categories')
-				$item = array_search(urlencode($smcFunc['strtolower']($url_params[1])), $this->categories);
-
-			if (isset($item)) {
-				$temp = [];
-				$part = 'sa=' . $url_params[0] . '&id=' . $item;
-
-				if (isset($url_params[2])) {
-					$start = explode('.', $url_params[2]);
-					$part .= '&' . $start[0] . '=' . $start[1];
-				}
-
-				parse_str($part, $temp);
-				$querystring += $temp;
-
-				return $querystring;
 			}
+
+			if ($url_params[0] === 'categories') {
+				$item = array_search(urlencode($smcFunc['strtolower']($url_params[1])), $this->categories);
+			}
+
+			$part = 'sa=' . $url_params[0];
+
+			if ($item !== false) {
+				$part .= '&id=' . $item;
+			}
+
+			$temp = [];
+
+			if (isset($url_params[2])) {
+				$start = explode('.', $url_params[2]);
+				$part .= '&' . $start[0] . '=' . $start[1];
+			}
+
+			parse_str($part, $temp);
+			$querystring += $temp;
+
+			return $querystring;
 		}
 
 		foreach ($url_params as $part) {
 			$temp = [];
 
-			if (str_contains($part, '.'))
+			if (str_contains($part, '.')) {
 				$part = substr_replace($part, '=', strpos($part, '.'), 1);
+			}
 
-			if ($url_params[0] === 'tags')
+			if ($url_params[0] === 'tags') {
 				$part = 'sa=tags';
+			}
 
-			if ($url_params[0] === 'categories')
+			if ($url_params[0] === 'categories') {
 				$part = 'sa=categories';
+			}
 
 			parse_str($part, $temp);
 			$querystring += $temp;
@@ -150,7 +166,3 @@ class Portal
 		return $querystring;
 	}
 }
-
-```
-
-Now your tags and categories URLs will be like this: `/portal/tags/tag_name/` and `/portal/categories/cat_name/`
