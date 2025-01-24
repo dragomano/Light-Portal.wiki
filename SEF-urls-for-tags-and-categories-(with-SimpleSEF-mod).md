@@ -1,3 +1,6 @@
+* Install [SimpleSEF](https://github.com/dragomano/SimpleSEF)
+* Create /Sources/SimpleSEF-Ext/portal/ssef_portal.php:
+```php
 <?php declare(strict_types=1);
 
 /**
@@ -166,3 +169,6 @@ class Portal
 		return $querystring;
 	}
 }
+```
+
+Now your tags and categories URLs will be like this: `/portal/tags/tag_name/` and `/portal/categories/cat_name/`
