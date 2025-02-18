@@ -7,6 +7,7 @@
  * Class to handle urls like
  * ?action=portal;sa=tags;id={tag_id} and
  * ?action=portal;sa=categories;id={category_id}
+ * ?action=portal;sa=promote;t={topic_id}
  *
  * @author Bugo
  * @website https://dragomano.ru/mods/light-portal
@@ -25,28 +26,6 @@ class Portal
 	public function __construct()
 	{
 		global $smcFunc, $language;
-
-		if (($this->tags = cache_get_data('lp_sef_tags', 3600)) == null) {
-			$result = $smcFunc['db_query']('', /** @lang text */ '
-				SELECT tag.tag_id, t.value AS title
-				FROM {db_prefix}lp_tags AS tag
-					LEFT JOIN {db_prefix}lp_titles AS t ON (
-						tag.tag_id = t.item_id AND t.type = {literal:tag} AND t.lang = {string:lang}
-					)
-				ORDER BY tag.tag_id',
-				[
-					'lang' => $language,
-				]
-			);
-
-			while ($row = $smcFunc['db_fetch_assoc']($result)) {
-				$this->tags[$row['tag_id']] = urlencode($smcFunc['strtolower']($row['title']));
-			}
-
-			$smcFunc['db_free_result']($result);
-
-			cache_put_data('lp_sef_tags', $this->tags, 3600);
-		}
 
 		if (($this->categories = cache_get_data('lp_sef_categories', 3600)) === null) {
 			$result = $smcFunc['db_query']('', /** @lang text */ '
@@ -70,6 +49,28 @@ class Portal
 
 			cache_put_data('lp_sef_categories', $this->categories, 3600);
 		}
+
+		if (($this->tags = cache_get_data('lp_sef_tags', 3600)) === null) {
+			$result = $smcFunc['db_query']('', /** @lang text */ '
+				SELECT tag.tag_id, t.value AS title
+				FROM {db_prefix}lp_tags AS tag
+					LEFT JOIN {db_prefix}lp_titles AS t ON (
+						tag.tag_id = t.item_id AND t.type = {literal:tag} AND t.lang = {string:lang}
+					)
+				ORDER BY tag.tag_id',
+				[
+					'lang' => $language,
+				]
+			);
+
+			while ($row = $smcFunc['db_fetch_assoc']($result)) {
+				$this->tags[$row['tag_id']] = urlencode($smcFunc['strtolower']($row['title']));
+			}
+
+			$smcFunc['db_free_result']($result);
+
+			cache_put_data('lp_sef_tags', $this->tags, 3600);
+		}
 	}
 
 	public function create(array $url_params): string
@@ -86,12 +87,18 @@ class Portal
 				}
 
 				if ($key === 'id') {
+					if ($this->type === 'categories') {
+						$sefstring2 .= $this->categories[$value] . '/';
+					}
+
 					if ($this->type === 'tags') {
 						$sefstring2 .= $this->tags[$value] . '/';
 					}
+				}
 
-					if ($this->type === 'categories') {
-						$sefstring2 .= $this->categories[$value] . '/';
+				if ($key === 't') {
+					if ($this->type === 'promote') {
+						$sefstring2 .= $value . '/';
 					}
 				}
 
@@ -120,18 +127,22 @@ class Portal
 		$item = false;
 
 		if (isset($url_params[1])) {
-			if ($url_params[0] === 'tags') {
-				$item = array_search(urlencode($smcFunc['strtolower']($url_params[1])), $this->tags);
-			}
-
 			if ($url_params[0] === 'categories') {
 				$item = array_search(urlencode($smcFunc['strtolower']($url_params[1])), $this->categories);
+			}
+
+			if ($url_params[0] === 'tags') {
+				$item = array_search(urlencode($smcFunc['strtolower']($url_params[1])), $this->tags);
 			}
 
 			$part = 'sa=' . $url_params[0];
 
 			if ($item !== false) {
 				$part .= '&id=' . $item;
+			}
+
+			if ($url_params[0] === 'promote') {
+				$part .= '&t=' . $url_params[1];
 			}
 
 			$temp = [];
@@ -154,12 +165,16 @@ class Portal
 				$part = substr_replace($part, '=', strpos($part, '.'), 1);
 			}
 
+			if ($url_params[0] === 'categories') {
+				$part = 'sa=categories';
+			}
+
 			if ($url_params[0] === 'tags') {
 				$part = 'sa=tags';
 			}
 
-			if ($url_params[0] === 'categories') {
-				$part = 'sa=categories';
+			if ($url_params[0] === 'promote') {
+				$part = 'sa=promote';
 			}
 
 			parse_str($part, $temp);
