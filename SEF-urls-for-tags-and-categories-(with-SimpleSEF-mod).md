@@ -29,9 +29,9 @@ class Portal
 
 		if (($this->categories = cache_get_data('lp_sef_categories', 3600)) === null) {
 			$result = $smcFunc['db_query']('', /** @lang text */ '
-				SELECT c.category_id, t.value AS title
+				SELECT c.category_id, c.slug, t.title
 				FROM {db_prefix}lp_categories AS c
-					LEFT JOIN {db_prefix}lp_titles AS t ON (
+					LEFT JOIN {db_prefix}lp_translations AS t ON (
 						c.category_id = t.item_id AND t.type = {literal:category} AND t.lang = {string:lang}
 					)
 				ORDER BY c.category_id',
@@ -42,7 +42,7 @@ class Portal
 
 			$this->categories[0] = urlencode('no-category');
 			while ($row = $smcFunc['db_fetch_assoc']($result)) {
-				$this->categories[$row['category_id']] = urlencode($smcFunc['strtolower']($row['title']));
+				$this->categories[$row['category_id']] = $row['slug'] ?: urlencode($smcFunc['strtolower']($row['title']));
 			}
 
 			$smcFunc['db_free_result']($result);
@@ -52,9 +52,9 @@ class Portal
 
 		if (($this->tags = cache_get_data('lp_sef_tags', 3600)) === null) {
 			$result = $smcFunc['db_query']('', /** @lang text */ '
-				SELECT tag.tag_id, t.value AS title
+				SELECT tag.tag_id, tag.slug, t.title
 				FROM {db_prefix}lp_tags AS tag
-					LEFT JOIN {db_prefix}lp_titles AS t ON (
+					LEFT JOIN {db_prefix}lp_translations AS t ON (
 						tag.tag_id = t.item_id AND t.type = {literal:tag} AND t.lang = {string:lang}
 					)
 				ORDER BY tag.tag_id',
@@ -64,7 +64,7 @@ class Portal
 			);
 
 			while ($row = $smcFunc['db_fetch_assoc']($result)) {
-				$this->tags[$row['tag_id']] = urlencode($smcFunc['strtolower']($row['title']));
+				$this->tags[$row['tag_id']] = $row['slug'] ?: urlencode($smcFunc['strtolower']($row['title']));
 			}
 
 			$smcFunc['db_free_result']($result);
